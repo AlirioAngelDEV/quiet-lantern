@@ -1,0 +1,16 @@
+{
+  "name": "quiet-lantern",
+  "version": "0.3.0",
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "start": "node web/server.js",
+    "test": "node --test web/test/*.test.js",
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
+  }
+}

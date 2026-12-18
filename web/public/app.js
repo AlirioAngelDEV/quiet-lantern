@@ -6,6 +6,15 @@ let english=read('en',false), muted=false;
 const tr=s=>s.split('|')[english?1:0];
 const audio=createSound(),animate=installEmber();
 let state,anchor,dialogMode,busy=false,profileOp,toast,lastRender;
+let fastPoll=false, pollAt=Infinity, failures=0;
+const production=document.body.hasAttribute('data-hosted');
+const utcDay=()=>new Date().toISOString().slice(0,10);
+function schedule(){
+  if(!state?.people){pollAt=Infinity;return}
+  const interval=state.people.length>1 || fastPoll ? (document.hidden?30000:8000) : 90000;
+  const next=state.phase==='running' ? Math.min(interval,state.left+100) : interval;
+  pollAt=performance.now()+Math.max(300,next);
+}
 let invite=location.hash.match(/^#room=([\w-]{24})$/)?.[1];
 let diary=read('diary',[]);
 
@@ -35,6 +44,7 @@ $('modal').onclose=()=>{
 };
 $('language').onclick=()=>{english=!english;save('en',english);translate()};
 $('about').onclick=()=>show('info');
+$('privacy').onclick=()=>show('privacyInfo');
 $('brand').onclick=()=>state?$('leave').click():show('info');
 $('sound').onclick=()=>{audio.enable();show('music')};
 $('track').onchange=()=>{muted=false;audio.play();translate()};
@@ -46,6 +56,8 @@ $('full').onclick=async()=>{
 };
 function profile(op){
   profileOp=op;
+  $('consent').hidden=!production || op==='profile';
+  $('usage').checked=read('count',false)===true;
   $('heading').textContent=tr(({join:'Entrar a la sala|Join room',profile:'Mi objetivo|My goal',
     create:'Crear una sala|Create a room',solo:'Mi sesión|My session'})[op]);
   $('save').textContent=op==='profile'?tr('Guardar|Save'):tr('Entrar|Enter');
@@ -62,9 +74,18 @@ $('profile').onsubmit=async e=>{
   const op=profileOp;
   const name=$('name').value.trim(),goal=$('mine').value.trim();
   $('save').disabled=true;
-  const ok=await request(op==='solo'?'create':op,{name,goal});
+  const count=production && $('usage').checked && op!=='profile';
+  const day=utcDay(), last=read('visit',null);
+  const visit=(!last?'first':last===day?'same':'return');
+  const ok=await request(op==='solo'?'create':op,{name,goal,count,visit});
   $('save').disabled=false;
   if(!ok)return;
+  if(op!=='profile'){
+    if(production)save('count',count);
+    if(count)save('visit',day);
+    fastPoll=op!=='solo';
+    schedule();
+  }
   save('name',name);
   $('modal').close();
   if(op==='create')openInvite();
@@ -72,7 +93,7 @@ $('profile').onsubmit=async e=>{
 const mySeat=()=>state.people.find(p=>p.id===state.me);
 function home(){
   $('clock').textContent='';
-  state=null;invite=null;
+  state=null;invite=null;fastPoll=false;pollAt=Infinity;
   try{sessionStorage.removeItem('ql.room')}catch{}
   history.replaceState(null,'','/');
   $('home').hidden=false;
@@ -91,13 +112,14 @@ async function request(op,extra={}){
   const started=performance.now();
   try{
     const response=await fetch('/room',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({op,room:state?.room||invite,key:state?.key,...extra}),signal:AbortSignal.timeout(6000)});
+      body:JSON.stringify({op,room:state?.room||invite,key:state?.key,...extra}),signal:AbortSignal.timeout(14000)});
     if(!response.ok)throw Error(String(response.status));
     const data=await response.json();
     if(op==='leave'){home();return true}
-    if(op==='qr'){drawQR(data.rows);return true}
+    if(op==='qr'){drawQR(data.rows);schedule();return true}
     const previous=state;
-    state=data;
+    state=data;failures=0;
+    schedule();
     anchor=performance.now()-(performance.now()-started)/2;
     if(!previous?.people){
       history.replaceState(null,'','/#room='+state.room);
@@ -117,7 +139,11 @@ async function request(op,extra={}){
     const msg=missing?tr('La sala ya no está disponible.|This room is no longer available.'):
       err.message==='409'?tr('Sala llena o estado cambiado.|Room full or state changed.'):
       tr('Sin conexión. Vuelve a intentarlo.|Offline. Please retry.');
-    if(missing || !state?.people && op==='read')home();
+    if(missing || (!state?.people && op==='read')) home();
+    if(op==='read' && state){
+      failures++;
+      pollAt=performance.now()+Math.min(60000,5000*2**Math.min(4,failures));
+    }
     if($('modal').open && dialogMode==='profile')$('error').textContent=msg;
     else if(op!=='read'||!state)notify(msg);
     else $('state').textContent=msg;
@@ -199,6 +225,8 @@ function drawQR(rows){
   canvas.hidden=false;
 }
 function openInvite(){
+  fastPoll=true;
+  schedule();
   const url=location.origin+'/#room='+state.room;
   $('link').value=url;
   $('whatsapp').href='https://wa.me/?text='+encodeURIComponent(tr('Acompáñame en Quiet Lantern: |Join me on Quiet Lantern: ')+url);
@@ -258,9 +286,9 @@ animate({phase:'ready',progress:0,rest:false,focus:25,pause:5});
 if(invite){
   let seat;
   try{seat=JSON.parse(sessionStorage.getItem('ql.room'))}catch{}
-  if(seat?.room===invite){state=seat;request('read')}
+  if(seat?.room===invite){fastPoll=true;state=seat;request('read')}
   else profile('join');
 }
 setInterval(tick,250);
-setInterval(()=>{if(state && !busy)request('read')},1500);
+setInterval(()=>{if(state && !busy && performance.now()>=pollAt)request('read')},250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden && state)request('read')});

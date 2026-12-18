@@ -106,3 +106,8 @@ footer{padding:15px 0}dialog{padding:32px 22px}
 }
 @media(max-width:420px){#brand{font-size:17px}nav button{font-size:12px;padding:5px}#brand svg{width:22px}.person{max-width:42vw;min-width:120px}#home button{padding:12px 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer a,footer button{font:inherit;padding:3px 5px}
+footer button{text-decoration:underline;text-underline-offset:3px}
+#consent{font-size:14px;color:#e4deeb}
+#consent input{vertical-align:middle}
+@media(max-width:390px){footer{font-size:12px;flex-wrap:wrap}}

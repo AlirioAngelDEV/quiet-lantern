@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101125">
 <title>Quiet Lantern · AlirioAngelDEV</title>
+<meta name="description" content="Un reloj Pomodoro para una a cuatro personas. Define tu objetivo y comparte el tiempo sin crear una cuenta.">
+<meta property="og:title" content="Quiet Lantern · Metas distintas. Un mismo reloj.">
+<meta property="og:description" content="Un espacio para enfocarte a solas o en compañía de Ember.">
 <link rel="icon" href="/ember.webp">
 <link rel="stylesheet" href="/ember.css"><link rel="stylesheet" href="/style.css">
 <script defer src="/forest.js"></script><script defer src="/performer.js"></script>
@@ -58,10 +61,16 @@
 <div class="row"><button id="invite" class="secondary" data-t="＋ Invitar|＋ Invite"></button><button id="leave" data-t="Salir|Leave"></button></div>
 </section>
 </main>
-<footer><span data-t="Creado por |Made by "></span><b>AlirioAngelDEV</b></footer>
+<footer><span data-t="Creado por |Made by "></span><a href="https://github.com/wiedertv/quiet-lantern" target="_blank" rel="noopener noreferrer"><b>AlirioAngelDEV</b></a><button id="privacy" data-t="Privacidad|Privacy"></button></footer>
 <output id="message" hidden></output>
 <dialog id="modal">
 <button id="close" class="icon" data-title="Cerrar|Close">×</button>
+<section id="privacyInfo">
+<h2 data-t="Privacidad|Privacy"></h2>
+<p data-t="El diario y la nota de retorno viven en este navegador. La copia de seguridad incluye esa nota. No compartas información sensible en tu objetivo.|Your journal and return note stay in this browser. The backup includes your note. Avoid sensitive information in goals."></p>
+<p data-t="Quien tenga el enlace puede entrar. La sala y sus objetivos caducan tras cuatro horas de inactividad. En la web, el almacenamiento privado se configura para borrarlos un día después de la última escritura.|Anyone with the link can join. Rooms and goals expire after four idle hours. On the hosted site, private storage is set to delete them one day after the last write."></p>
+<p data-t="La web usa Vercel Web Analytics para visitas sin cookies. Si aceptas los recuentos opcionales, tu navegador recuerda la fecha de tu última participación para distinguir los regresos. Se suman entradas, salas, rondas y minutos por día sin identificadores. Las rondas se cuentan según la elección de quien crea la sala.|The hosted site uses cookieless Vercel Web Analytics. With optional counts enabled, your browser remembers the last date you participated to distinguish returns. We aggregate entries, rooms, rounds and minutes by day without IDs. The creator chooses whether room totals count."></p>
+</section>
 <section id="info">
 <h2 data-t="Un ritmo compartido|A shared rhythm"></h2>
 <p data-t="01　Elige un objetivo pequeño. Si creas una sala, comparte el enlace con hasta tres personas de confianza.|01　Pick one small goal. If you create a room, invite up to three people you trust."></p>
@@ -74,6 +83,7 @@
 <label><span data-t="¿En qué vas a avanzar?|What will you work on?"></span><input id="mine" maxlength="90" autocomplete="off"></label>
 <input id="theirs" type="hidden">
 <p data-t="La sala verá tu nombre y tu objetivo. Puedes dejarlos en blanco.|The room can see your name and goal. Both are optional."></p>
+<label id="consent" hidden><input id="usage" type="checkbox"><span data-t="Compartir estadísticas de uso sin nombres ni objetivos (opcional).|Share usage totals without names or goals (optional)."></span></label>
 <button class="primary" id="save"></button><p id="error" role="alert"></p>
 </form>
 <section id="share">

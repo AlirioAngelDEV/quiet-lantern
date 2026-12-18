@@ -1,0 +1,8 @@
+.env*
+.git/
+node_modules/
+dist/
+web/media/
+web/test/
+QuietLantern.cmd
+report.js
