@@ -1,0 +1,18 @@
+#mascot{--heat:.29;--shape:scale(1);--flame-filter:none;background:none;isolation:isolate}
+#mascot img,#soul,#emberBody,#breathing,#mascot::before{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;transform-origin:50% 56%}
+#mascot::before{content:"";background:radial-gradient(closest-side at 50% 57%,#ffb929eb 8%,#ff6e1585 40%,#fe571923 78%,transparent);transition:opacity 1s;opacity:var(--heat)}
+#mascot #emberBody{filter:var(--flame-filter);transform:var(--shape);transition:filter 1.65s ease,transform 1.4s ease}
+#mascot img{filter:none;transition:opacity .55s}
+#mascot img.sleeping{opacity:0}
+#mascot:is([data-pose=sleep],[data-pose=tired]) img.sleeping{opacity:1}
+#mascot:is([data-pose=sleep],[data-pose=tired]) img.awake{opacity:0}
+#mascot[data-pose=lit] #breathing{animation:warmth 4.2s ease-in-out infinite}
+#mascot[data-pose=sleep] #breathing{animation:breath 5s ease-in-out infinite}
+#mascot.still #breathing{animation-play-state:paused}
+#ember-stage{display:none;pointer-events:none;position:absolute;inset:0;width:100%;height:100%}
+#mascot.performing #ember-stage{display:block}
+#mascot.performing>img,#mascot.performing #soul{display:none}
+@media(prefers-reduced-motion:reduce){#mascot::before,#mascot #emberBody,#mascot img{transition:none}}
+@keyframes warmth{50%{transform:translateY(-.55%) scale(1.01,.995) rotate(1.2deg)}}
+@keyframes breath{50%{transform:translateY(-.85%) scale(1.025,1.045)}}
+@media(prefers-reduced-motion:reduce){#mascot #breathing{animation:none!important}}

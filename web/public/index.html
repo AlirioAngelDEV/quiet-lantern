@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101125">
+<title>Quiet Lantern · AlirioAngelDEV</title>
+<link rel="icon" href="/ember.webp">
+<link rel="stylesheet" href="/ember.css"><link rel="stylesheet" href="/style.css">
+<script defer src="/forest.js"></script><script defer src="/performer.js"></script>
+<script defer src="/director.js"></script><script defer src="/journal.js"></script>
+<script defer src="/sound.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><div class="veil"></div>
+<header>
+<button id="brand"><svg viewBox="0 0 42 48" aria-hidden="true"><path d="M17 10a5 5 0 1 1 8 0M15 11h12l9 8H6zM9 19l3 19h18l3-19M10 42h22"/><path class="fire" d="M21 35q-8-2-2-10l1 3 3-7q8 12-2 14"/></svg>Quiet Lantern</button>
+<nav>
+<button id="about" data-t="Cómo funciona|How it works"></button>
+<button id="journal" data-t="Mi diario|My journal"></button>
+<button id="language"><span lang="es">ES</span> / <span lang="en">EN</span></button>
+<button id="sound" class="icon" aria-label="Audio"><svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
+</nav>
+</header>
+<main>
+<section id="home">
+<div class="eyebrow" data-t="POMODORO COMPARTIDO|SHARED POMODORO"></div>
+<h1><span data-t="Metas distintas.|Different goals."></span><br><em data-t="Un mismo reloj.|One shared clock."></em></h1>
+<p data-t="Un rincón para concentrarte a solas o con hasta tres personas más. Ember cuida la llama hasta el próximo descanso.|A quiet space to focus on your own or with up to three others. Ember keeps the flame alive until your next break."></p>
+<div class="row"><button id="solo" class="primary" data-t="Empezar a solas|Focus solo"></button>
+<button id="group" class="secondary"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0M16 5q6 3 0 6m2 3q4 1 4 6"/></svg><span data-t="Crear una sala|Create a room"></span></button></div>
+<small data-t="Gratis  ·  Sin cuenta  ·  Sin instalar nada|Free  ·  No account  ·  No installation"></small>
+</section>
+<div id="stage">
+<div class="halo"></div><div class="orbit"><i>✦</i><i>✧</i><i>✦</i></div>
+<button id="mascot" aria-label="Ember">
+<canvas id="ember-stage" width="640" height="640" aria-hidden="true"></canvas>
+<img src="/lantern.webp" draggable="false" alt="">
+<span id="soul"><span id="emberBody"><span id="breathing">
+<img class="awake" src="/awake.webp" alt=""><img class="sleeping" src="/asleep.webp" alt="">
+</span></span></span>
+</button>
+<div class="caption">✧　 Ember　 ✧</div>
+</div>
+<section id="timer" hidden>
+<div class="row modes"><button id="focus" data-t="Enfoque|Focus"></button><button id="rest" data-t="Descanso|Break"></button></div>
+<time id="clock" role="timer">25:00</time><progress id="remaining" max="1" value="1"></progress>
+<div class="row" id="presets"></div>
+<div class="row" id="controls">
+<button class="icon" id="reset" data-title="Reiniciar|Reset">↺</button>
+<button class="primary" id="start"></button>
+<button class="icon" id="full" data-title="Pantalla completa|Full screen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div>
+<small id="state"></small>
+</section>
+<section id="room" hidden>
+<div id="people"></div>
+<div class="row"><button id="invite" class="secondary" data-t="＋ Invitar|＋ Invite"></button><button id="leave" data-t="Salir|Leave"></button></div>
+</section>
+</main>
+<footer><span data-t="Creado por |Made by "></span><b>AlirioAngelDEV</b></footer>
+<output id="message" hidden></output>
+<dialog id="modal">
+<button id="close" class="icon" data-title="Cerrar|Close">×</button>
+<section id="info">
+<h2 data-t="Un ritmo compartido|A shared rhythm"></h2>
+<p data-t="01　Elige un objetivo pequeño. Si creas una sala, comparte el enlace con hasta tres personas de confianza.|01　Pick one small goal. If you create a room, invite up to three people you trust."></p>
+<p data-t="02　Quien crea la sala controla el reloj. Cada persona trabaja en su meta. Cuando la llama se apaga, descansen juntos.|02　The room creator controls the clock. Each person works on their own goal. When the flame fades, take a break together."></p>
+<p data-t="03　Tu diario queda en este navegador. Solo tu nombre y tu objetivo se comparten con la sala. Si sales, el control pasa a la siguiente persona.|03　Your journal stays in this browser. Only your name and goal are shared with the room. When you leave, the next person takes over."></p>
+</section>
+<form id="profile">
+<h2 id="heading"></h2>
+<label><span data-t="Tu nombre o alias|Your name or nickname"></span><input id="name" maxlength="24" autocomplete="off"></label>
+<label><span data-t="¿En qué vas a avanzar?|What will you work on?"></span><input id="mine" maxlength="90" autocomplete="off"></label>
+<input id="theirs" type="hidden">
+<p data-t="La sala verá tu nombre y tu objetivo. Puedes dejarlos en blanco.|The room can see your name and goal. Both are optional."></p>
+<button class="primary" id="save"></button><p id="error" role="alert"></p>
+</form>
+<section id="share">
+<h2 data-t="Invita a tu sala|Invite to your room"></h2>
+<canvas id="qr" width="230" height="230" aria-label="QR"></canvas>
+<p id="local"></p><input readonly id="link" aria-label="URL">
+<div class="row"><button id="copy" class="primary" data-t="Copiar enlace|Copy link"></button><a id="whatsapp" rel="noopener noreferrer" target="_blank">WhatsApp ↗</a></div>
+</section>
+<section id="music">
+<h2 data-t="Sonido|Sound"></h2>
+<label><span data-t="Música de fondo|Background music"></span>
+<select id="track"><option value="off" data-t="Silencio|Silence"></option><option value="piano" data-t="Piano · Luz de luna|Piano · Moonlight"></option><option value="rain" data-t="Lluvia|Rain"></option><option value="fire" data-t="Chimenea|Fireplace"></option><option value="forest" data-t="Bosque nocturno|Night forest"></option></select></label>
+<label><span data-t="Volumen|Volume"></span><input type="range" min="0" max="100" value="30" id="volume"></label>
+<label><input id="bell" type="checkbox" checked><span data-t="Piano al terminar|Piano at the end"></span></label>
+<button id="mute" class="secondary"></button>
+</section>
+<section id="diary">
+<h2 data-t="Mi diario|My journal"></h2>
+<h3 id="total"></h3><div id="entries"></div>
+<label><span data-t="Punto de retorno · privado|Where to resume · private"></span><textarea rows="2" maxlength="500" id="note"></textarea></label>
+<p data-t="Solo en este navegador. Guarda una copia antes de borrar los datos del sitio.|Only in this browser. Save a backup before clearing site data."></p>
+<div class="row"><button class="secondary" id="export" data-t="Guardar copia|Back up"></button><button id="import" data-t="Importar|Import"></button></div>
+<input hidden id="file" type="file" accept=".json"><p id="result" role="status"></p>
+</section>
+</dialog>
+</body></html>
