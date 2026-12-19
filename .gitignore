@@ -5,3 +5,6 @@ dist/
 coverage/
 *.log
 .DS_Store
+desktop/target/
+windows/*.exe
+__pycache__/

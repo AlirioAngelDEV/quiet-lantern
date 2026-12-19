@@ -4,7 +4,17 @@ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('ql.'+key
 const save=(key,value)=>{try{localStorage.setItem('ql.'+key,JSON.stringify(value));return true}catch{notify(tr('No se pudo guardar|Could not save'));return false}};
 let english=read('en',false), muted=false;
 const tr=s=>s.split('|')[english?1:0];
-const audio=createSound(),animate=installEmber();
+const audio=createSound({
+  getVolume:()=>Number($('volume').value)/100,
+  isMuted:()=>muted,
+  getTrack:()=>$('track').value,
+  loadClip:async kind=>{
+    const response=await fetch('/'+kind+'.ogg',{credentials:'same-origin'});
+    if(!response.ok)throw Error('Audio '+response.status);
+    return response.arrayBuffer();
+  },
+  onError:()=>notify(tr('No se pudo reproducir este sonido.|This sound could not be played.'))
+}),animate=installEmber();
 let state,anchor,dialogMode,busy=false,profileOp,toast,lastRender;
 let fastPoll=false, pollAt=Infinity, failures=0;
 const production=document.body.hasAttribute('data-hosted');
@@ -131,7 +141,7 @@ async function request(op,extra={}){
     if(data.last && !diary.some(e=>e.id===data.last.id)){
       diary=record(read('diary',diary),data.last,mySeat().goal);save('diary',diary);
     }
-    if(previous?.phase==='running' && data.phase==='finished')audio.chime();
+    if(previous?.phase==='running' && data.phase==='finished' && $('bell').checked)audio.chime();
     render(!previous?.people);
     return true;
   }catch(err){

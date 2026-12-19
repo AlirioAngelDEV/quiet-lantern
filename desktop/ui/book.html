@@ -1,0 +1,33 @@
+<section id="planner" hidden aria-label="Daily planner">
+ <div class="bookbar">
+  <button id="mode" title="Change the number of people"><svg><use href="#person"/></svg><span>Together</span></button>
+  <div class="dates">
+   <button id="earlier" aria-label="Previous day">‹</button>
+   <button id="day" title="Go to today"></button>
+   <button id="later" aria-label="Next day">›</button>
+  </div>
+  <div class="bookTools"><button id="backClock">Timer <span aria-hidden="true">→</span></button>
+  <div class="language" role="group" aria-label="Language"><button type="button" lang="es" aria-label="Español" title="Español">ES</button><span aria-hidden="true">/</span><button type="button" lang="en" aria-label="English" title="English">EN</button></div></div>
+ </div>
+ <div id="spread">
+  <div class="peek" aria-hidden="true"><img src="data:image/webp;base64,@AWAKE@" alt=""></div>
+  <div id="leaves">
+   <article id="first" class="page"></article>
+   <article id="second" class="page"></article>
+  </div>
+  <div class="silk" aria-hidden="true"></div>
+ </div>
+ <div class="bookfoot">
+  <div id="minutes" role="group" aria-label="Focus duration"></div>
+  <button id="begin"></button>
+ </div>
+</section>
+<dialog id="editGoal" aria-labelledby="editTitle">
+ <form id="goalForm">
+  <h2 id="editTitle">Task details</h2>
+  <label>Task<input id="goalTitle" required maxlength="80"></label>
+  <label>Planned pomodoros<input id="goalCount" type="number" min="1" max="99" required></label>
+  <label>Pick up here next time<textarea id="goalNote" rows="3" maxlength="280" placeholder="What’s the next small step?"></textarea></label>
+  <div><button id="dismiss" type="button">Cancel</button><button id="saveGoal">Save</button></div>
+ </form>
+</dialog>

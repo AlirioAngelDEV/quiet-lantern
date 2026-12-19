@@ -5,7 +5,7 @@ const dir=path.join(__dirname,'web','public');
 const out=path.join(__dirname,'dist');
 fs.mkdirSync(out,{recursive:true});
 for(const file of fs.readdirSync(dir)){
-  if(!/\.(css|js|webp)$/.test(file))continue;
+  if(!/\.(css|js|webp|ogg)$/.test(file))continue;
   fs.copyFileSync(path.join(dir,file),path.join(out,file));
 }
 const html=fs.readFileSync(path.join(dir,'index.html'),'utf8')

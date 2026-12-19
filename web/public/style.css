@@ -111,3 +111,8 @@ footer button{text-decoration:underline;text-underline-offset:3px}
 #consent{font-size:14px;color:#e4deeb}
 #consent input{vertical-align:middle}
 @media(max-width:390px){footer{font-size:12px;flex-wrap:wrap}}
+#windows-download{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 0;color:var(--gold);font-size:15px}
+#windows-download svg{width:17px;height:17px}
+#windows-download:hover{background:none;text-decoration:underline;text-underline-offset:4px}
+#windows-download .filetype{font-size:12px;color:#d4cedc;font-weight:400}
+@media(max-width:760px){#windows-download{font-size:14px;margin-top:5px}}

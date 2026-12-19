@@ -6,13 +6,32 @@
 <p align="center"><em>Different goals. One shared clock.</em><br>
 A tiny focus room for one to four people, made by <strong>AlirioAngelDEV</strong>.</p>
 
-<p align="center"><a href="https://quiet-lantern-zeta.vercel.app"><strong>Open Quiet Lantern</strong></a>　·　<a href="#start">Start locally</a>　·　<a href="#privacy">Privacy</a>　·　<a href="#español">Español</a>　·　<a href="#behind-the-lantern">Behind the lantern</a></p>
+<p align="center"><a href="https://quiet-lantern-zeta.vercel.app"><strong>Open Quiet Lantern</strong></a>　·　<a href="https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern-Setup.exe"><strong>↓ Windows (.exe)</strong></a>　·　<a href="#privacy">Privacy</a>　·　<a href="#español">Español</a>　·　<a href="#behind-the-lantern">Behind the lantern</a></p>
 
 ![A small flame against a mountain sunset. Quiet Lantern in Spanish.](web/media/landing.png)
 
-## Start
+## Windows · Descarga directa
 
-Open the hosted version above or run a private local instance.
+**[Instalar Quiet Lantern para Windows x64](https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern-Setup.exe)** · [Versión portátil sin instalar](https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern.exe)
+
+Abre el archivo descargado. El instalador crea accesos en el escritorio y en Inicio para tu usuario. No necesitas Node, Rust ni una terminal. Elige la versión portátil si no quieres accesos directos. Ambas usan WebView2 y funcionan sin conexión. Windows puede mostrar un aviso porque la aplicación aún no tiene firma digital.
+
+**[Download the Windows x64 installer](https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern-Setup.exe)** · [Portable executable](https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern.exe)
+
+Open the downloaded file. The installer adds desktop and Start menu shortcuts for your account. No programming tools needed. Requires the Microsoft Edge WebView2 runtime. Windows may warn that the publisher is unknown. Uninstall from Windows Settings → Apps; your local journal is retained.
+
+| | Windows | [Web](https://quiet-lantern-zeta.vercel.app) |
+|---|---|---|
+| Focus together | 1–2 people on one screen | 1–4 people, shared link or QR |
+| Planning | Offline daybook | Browser journal |
+| Sound | Three piano pieces and three stereo soundscapes | Same six selections |
+| Connection | Offline | Online |
+
+The two editions keep separate journals. [Desktop guide](desktop/README.desktop.md) · [Build the installer](windows/README.md) · [Releases & checksums](https://github.com/wiedertv/quiet-lantern/releases)
+
+## Run the web app locally
+
+This section is for developers. For everyday use, open the web app or download the Windows installer above.
 
 Use Node.js 24. No package install, API keys, sign-in or build step.
 
@@ -30,7 +49,7 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173). Pick **ES / EN** to change languag
 |---|---|
 | A small start | Choose a 10, 15, 25 or 45 minute focus. Set a 5 or 10 minute break. |
 | Company without conversation | Invite up to three friends. Put one goal on each seat. The first person controls the clock. |
-| A gentle cue | Choose soft piano, rain, a fireplace or night forest. Mute everything with one button. |
+| A gentle cue | Choose Moonlight, First light, Autumn letter, light rain, embers or a forest at dusk. Mute everything with one button. |
 | A way back into the work | Open the journal, jot down the next step, and back it up as JSON. |
 
 ![A two-person demonstration with example names and goals, not customer data](web/media/room.png)
@@ -62,15 +81,15 @@ Counts are daily UTC **estimates**, not customers. With optional measurement ena
 
 ## Español
 
-**Metas distintas. Un mismo reloj.** Descarga y extrae el proyecto. Con Node.js 24 instalado, abre **QuietLantern.cmd** o ejecuta `node web/server.js`. Entra en [la página local](http://127.0.0.1:4173). No se necesitan cuentas ni claves.
+**Metas distintas. Un mismo reloj.** [Descarga el instalador](https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern-Setup.exe) para trabajar sin conexión o [abre la web](https://quiet-lantern-zeta.vercel.app) para invitar a personas desde otros equipos. No se necesitan cuentas ni claves.
 
-Puedes empezar a solas o compartir una sala con tres personas más. Prueba la invitación en una ventana privada del mismo equipo. Para invitar a alguien desde otro dispositivo, usa la [versión web](https://quiet-lantern-zeta.vercel.app).
+Puedes empezar a solas o compartir una sala con tres personas más. Las invitaciones se crean en la web.
 
 Tu nombre y tu objetivo se comparten con quienes entren a la sala. El diario y el punto de retorno se guardan en este navegador. Exporta una copia antes de borrar sus datos. Usa **Salir** para liberar tu lugar y ceder el control.
 
 ## Behind the lantern
 
-Quiet Lantern began with two people trying to work side by side without interrupting each other. Ember tells time through gestures rather than notifications. The landscape is drawn in Canvas, and the soundscape uses original synthesized audio. The illustrations and animation system come from the original Ember desktop project.
+Quiet Lantern began with two people trying to work side by side without interrupting each other. Ember tells time through gestures rather than notifications. The landscape is drawn in Canvas, and the soundscape uses original piano scores and stereo loops synthesized from scratch. See [the sound recipe](tools/render_sounds.py). The illustrations and animation system come from the original Ember desktop project.
 
 - [Room lifecycle and clock](web/server.js) · [Animation direction](web/public/director.js) · [Journal](web/public/journal.js)
 - [QR code notices](web/vendor/NOTICE.txt) · [Apache 2.0 text](web/vendor/LICENSE-APACHE)

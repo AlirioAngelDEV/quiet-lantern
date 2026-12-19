@@ -6,3 +6,6 @@ web/media/
 web/test/
 QuietLantern.cmd
 report.js
+desktop/
+windows/
+tools/

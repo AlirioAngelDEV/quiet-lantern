@@ -8,7 +8,7 @@ const reject = code => {throw Object.assign(new Error('Invalid request'),{code})
 function createServer(clock=Date.now) {
   const {handle,prune}=service(clock);
   const dir=join(__dirname,'public');
-  const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml'};
+  const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.ogg':'audio/ogg'};
   const files=new Map();
   for(const name of readdirSync(dir)) {
     if(mime[extname(name)]) files.set('/'+name,{data:readFileSync(join(dir,name)),type:mime[extname(name)]});

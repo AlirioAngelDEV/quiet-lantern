@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="@LANG@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:">
+<title>Quiet Lantern</title>
+<style>/*STYLES*/</style>
+<style>/*BOOKSTYLE*/</style>
+<style>/*LANGSTYLE*/</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="flame" viewBox="0 0 32 40"><path fill="#ff985a" stroke="none" d="M17 0C18 10 5 12 7 22Q4 20 3 16C-5 34 9 40 16 40C32 40 36 23 25 12Q26 20 21 21C24 10 21 5 17 0Z"/><path fill="#ffe4a3" stroke="none" d="M17 19C15 26 9 26 9 32a7 7 0 1 0 14 0Q23 27 17 19"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 2v3m4-2v3m4-4v3"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M6 5l10 7-10 7zM19 5v14"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 5q0-2 2-1l12 7q1.5 1 0 2L8 20q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 6 0 0 1 14 0"/></symbol>
+</defs>
+</svg>
+<header>
+<div class="brand"><svg><use href="#flame"/></svg><span>Quiet Lantern<small>0.4.0 · Ember</small></span></div>
+<nav aria-label="Timer mode">
+<button id="focus" aria-pressed="true"><svg><use href="#sun"/></svg>Focus</button>
+<button id="rest" aria-pressed="false"><svg><use href="#cup"/></svg>Break</button>
+</nav>
+<div class="tools">
+<button id="openPlan" title="Open planner (T)" aria-label="Open planner"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></svg><span>Planner</span></button>
+<button id="audio" class="round" title="Sound settings" aria-label="Sound settings" aria-expanded="false"><svg><use href="#sound"/></svg></button>
+<button id="full" class="round" title="Full screen (F11)" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+<div class="language" role="group" aria-label="Language"><button type="button" lang="es" aria-label="Español" title="Español">ES</button><span aria-hidden="true">/</span><button type="button" lang="en" aria-label="English" title="English">EN</button></div>
+</div>
+<div id="panel" hidden>
+<label class="track-row" for="track"><span>Music</span><select id="track">
+<option value="off">Off</option>
+<option value="piano">Moonlight</option>
+<option value="dawn">First light</option>
+<option value="letter">Autumn letter</option>
+<option value="rain">Light rain</option>
+<option value="fire">Embers</option>
+<option value="forest">Forest at dusk</option>
+</select></label>
+<label for="volume">Master volume <output id="level"></output></label>
+<input id="volume" type="range" min="0" max="100">
+<div><button id="silent">Mute</button><button id="test">Play chime</button></div>
+</div>
+</header>
+<main>
+<div id="dial">
+<svg class="meter" viewBox="0 0 400 400" aria-hidden="true">
+<defs>
+<linearGradient id="warm" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#fff0b5"/><stop offset=".54" stop-color="#ffb562"/><stop offset="1" stop-color="#fa7452"/></linearGradient>
+<linearGradient id="cool"><stop stop-color="#7adada"/><stop offset="1" stop-color="#ccfff0"/></linearGradient>
+</defs>
+<circle cx="200" cy="200" r="182" fill="#14101e" fill-opacity=".52" stroke="white" stroke-opacity=".13" stroke-width="1"/>
+<g id="ticks"></g>
+<circle cx="200" cy="200" r="181" stroke="#ffe0bf" stroke-opacity=".14" stroke-width="5"/>
+<circle id="arc" cx="200" cy="200" r="181" transform="rotate(-90 200 200)" pathLength="1" stroke="url(#warm)" stroke-width="4.5"/>
+<circle id="tip" cx="200" cy="19" r="5" fill="#fff5d2" stroke="none"/>
+</svg>
+<button id="mascot" aria-label="Play with Ember" title="Play with Ember">
+  <canvas id="ember-stage" width="384" height="384" aria-hidden="true"></canvas>
+  <img src="data:image/webp;base64,@LANTERN@" draggable="false" alt="Ember, a little flame in a lantern">
+  <span id="soul"><span id="emberBody"><span id="breathing">
+    <img class="awake" src="data:image/webp;base64,@AWAKE@" alt="">
+    <img class="sleeping" src="data:image/webp;base64,@ASLEEP@" alt="">
+  </span></span></span>
+</button>
+<time id="clock" role="timer">25:00</time>
+<div id="status" role="status">Ready</div>
+</div>
+<div id="choices" aria-label="Duration in minutes"></div>
+<div class="buttons">
+<button id="reset" class="round" title="Reset (R)" aria-label="Reset timer"><svg><use href="#resetIcon"/></svg></button>
+<button id="start"><svg><use href="#play"/></svg><span>Start focus</span></button>
+<button id="skip" class="round" title="Switch to break (S)" aria-label="Switch to break"><svg><use href="#next"/></svg></button>
+</div>
+</main>
+<footer>
+<div class="goals">
+<label><i><svg><use href="#person"/></svg></i><span>My focus<input id="mine" maxlength="80" placeholder="One small next step" autocomplete="off"></span></label>
+<label><i><svg><use href="#person"/></svg></i><span>Partner’s focus<input id="theirs" maxlength="80" placeholder="One small next step" autocomplete="off"></span></label>
+</div>
+<div class="log"><span id="dots"></span><span id="sessions">0 sessions</span></div>
+</footer>
+<div id="message" role="alert" hidden></div>
+<dialog id="confirm">
+<h2 id="question">Reset the timer?</h2>
+<p>This interval won’t count as completed. Both focus notes will stay.</p>
+<form method="dialog"><button value="cancel" autofocus>Keep going</button><button id="accept" value="ok">Reset</button></form>
+</dialog>
+<audio id="chime" preload="auto" src="data:audio/wav;base64,@PIANO@"></audio>
+<!--BOOK-->
+<script>/*FOREST*/</script>
+<script>/*LOCALE*/</script>
+<script>/*AGENDA*/</script>
+<script>/*BOOK*/</script>
+<script>/*MOTION*/</script>
+<script>/*PERFORMER*/</script>
+<script>/*DIRECTOR*/</script>
+<script>/*SOUND*/</script>
+<script>/*APP*/</script>
+</body></html>

@@ -1,0 +1,52 @@
+/* Compact, keyboard-accessible language switch on both screens. */
+.language,.bookTools{display:flex;align-items:center;gap:8px}
+.language{gap:0;flex:none;border-radius:22px;padding:3px;background:#141325db;box-shadow:0 0 0 1px #fff3e430;color:#d5c9d1;font:600 12px "Segoe UI",sans-serif}
+.language button{border-radius:16px;padding:0 8px;min-height:30px}
+.language span{font-weight:400;color:#dcc6b685;padding:0 2px}
+.language button[aria-pressed=true]{color:#36211d;background:#ffd09c}
+.bookTools .language{background:#24121ad9}
+.bookTools #backClock{color:#ffebcb;border:1px solid #ffd59948;background:#1b0c13b0;padding:9px 14px;border-radius:28px;font-size:14px}
+#planner .language button[aria-pressed=true]{background:#ffd09c;color:#36211d}
+#panel button{padding-inline:9px}
+html:lang(es) #panel{width:274px}
+html:lang(es) #status{letter-spacing:.11em}
+html:lang(es) nav button{width:119px}
+html:lang(es) .dates #day{font-size:19px}
+html:lang(es) .bookbar>button{padding-inline:12px}
+@media(max-width:1020px){
+  #openPlan span{display:none}
+  #openPlan{padding:9px}
+  .tools{gap:6px}
+}
+@media(max-width:815px){
+  .brand{font-size:0}
+  header nav{left:40%}
+  html:lang(es) nav button{width:97px;font-size:13px;gap:5px}
+  .dates #day,html:lang(es) .dates #day{font-size:16px;padding-inline:5px}
+  .bookTools #backClock{padding:7px 10px;font-size:13px}
+}
+@media(max-width:700px){
+  .language button{padding-inline:6px;min-height:26px}
+  .language{font-size:11px}
+  .language span{padding-inline:1px}
+  .tools{gap:4px}
+  header nav{left:35%}
+  header nav button,html:lang(es) nav button{width:80px;font-size:13px}
+  header nav svg{display:none}
+  .bookbar .dates{left:44%}
+}
+@media(max-width:610px){
+  header nav{left:30%}
+  header{padding:0 2vw}
+  .bookTools{gap:5px}
+  .bookbar .dates{left:43%}
+  .dates #day,html:lang(es) .dates #day{font-size:14px}
+  .dates button:not(#day){width:21px}
+  .bookTools #backClock{font-size:12px;padding:7px}
+  html:lang(es) .bookbar>button{padding-inline:8px}
+  .bookbar{width:96vw}
+  html:lang(es) #planner .write{font-size:12px}
+  html:lang(es) .total{font-size:11px}
+  html:lang(es) .folio{letter-spacing:0}
+  html:lang(es) .noteLink{font-size:12px}
+}
