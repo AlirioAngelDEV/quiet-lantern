@@ -6,7 +6,7 @@
 <p align="center"><em>Different goals. One shared clock.</em><br>
 A tiny focus room for one to four people, made by <strong>AlirioAngelDEV</strong>.</p>
 
-<p align="center"><a href="https://quiet-lantern-zeta.vercel.app"><strong>Open Quiet Lantern</strong></a>　·　<a href="https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern-Setup.exe"><strong>↓ Windows (.exe)</strong></a>　·　<a href="#privacy">Privacy</a>　·　<a href="#español">Español</a>　·　<a href="#behind-the-lantern">Behind the lantern</a></p>
+<p align="center"><a href="https://quietlantern.vercel.app"><strong>Open Quiet Lantern</strong></a>　·　<a href="https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern-Setup.exe"><strong>↓ Windows (.exe)</strong></a>　·　<a href="#privacy">Privacy</a>　·　<a href="#español">Español</a>　·　<a href="#behind-the-lantern">Behind the lantern</a></p>
 
 ![A small flame against a mountain sunset. Quiet Lantern in Spanish.](web/media/landing.png)
 
@@ -20,7 +20,7 @@ Abre el archivo descargado. El instalador crea accesos en el escritorio y en Ini
 
 Open the downloaded file. The installer adds desktop and Start menu shortcuts for your account. No programming tools needed. Requires the Microsoft Edge WebView2 runtime. Windows may warn that the publisher is unknown. Uninstall from Windows Settings → Apps; your local journal is retained.
 
-| | Windows | [Web](https://quiet-lantern-zeta.vercel.app) |
+| | Windows | [Web](https://quietlantern.vercel.app) |
 |---|---|---|
 | Focus together | 1–2 people on one screen | 1–4 people, shared link or QR |
 | Planning | Offline daybook | Browser journal |
@@ -81,7 +81,7 @@ Counts are daily UTC **estimates**, not customers. With optional measurement ena
 
 ## Español
 
-**Metas distintas. Un mismo reloj.** [Descarga el instalador](https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern-Setup.exe) para trabajar sin conexión o [abre la web](https://quiet-lantern-zeta.vercel.app) para invitar a personas desde otros equipos. No se necesitan cuentas ni claves.
+**Metas distintas. Un mismo reloj.** [Descarga el instalador](https://github.com/wiedertv/quiet-lantern/releases/latest/download/QuietLantern-Setup.exe) para trabajar sin conexión o [abre la web](https://quietlantern.vercel.app) para invitar a personas desde otros equipos. No se necesitan cuentas ni claves.
 
 Puedes empezar a solas o compartir una sala con tres personas más. Las invitaciones se crean en la web.
 

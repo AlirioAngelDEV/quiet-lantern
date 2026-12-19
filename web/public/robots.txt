@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /room$
 
-Sitemap: https://quiet-lantern-zeta.vercel.app/sitemap.xml
+Sitemap: https://quietlantern.vercel.app/sitemap.xml

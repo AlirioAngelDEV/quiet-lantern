@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
-const origin = 'https://quiet-lantern-zeta.vercel.app/';
+const origin = 'https://quietlantern.vercel.app/';
 const dist = fs.mkdtempSync(path.join(require('node:os').tmpdir(),'quiet-lantern-seo-'));
 test.after(()=>fs.rmSync(dist,{recursive:true,force:true}));
 require('../../build')(dist);
