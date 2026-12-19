@@ -1,5 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
+const spanishTitle=document.title;
+const homeTitle=()=>english?'Free Online Pomodoro Timer | Quiet Lantern':spanishTitle;
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('ql.'+key))??fallback}catch{return fallback}};
 const save=(key,value)=>{try{localStorage.setItem('ql.'+key,JSON.stringify(value));return true}catch{notify(tr('No se pudo guardar|Could not save'));return false}};
 let english=read('en',false), muted=false;
@@ -34,6 +36,7 @@ function notify(msg){
 }
 function translate(){
   document.documentElement.lang=english?'en':'es';
+  if(!state)document.title=homeTitle();
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
   document.querySelectorAll('[data-title]').forEach(el=>el.title=el.ariaLabel=tr(el.dataset.title));
   $('mute').textContent=muted?tr('Activar sonido|Unmute'):tr('Silenciar todo|Mute all');
@@ -112,7 +115,7 @@ function home(){
   landscape(false);
   $('modal').close();
   animate({phase:'ready',progress:0,rest:false,focus:25,pause:5});
-  document.title='Quiet Lantern · AlirioAngelDEV';
+  document.title=homeTitle();
 }
 async function request(op,extra={}){
   if(op==='read' && busy)return false;
